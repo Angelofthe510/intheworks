@@ -113,11 +113,9 @@
       let depth = 0;
       let stars = [];
       let frame = 0;
-      let speed = .7;
-      let lastInteraction = 0;
       let lastPaint = 0;
-      const origin = {x: 0, y: 0};
-      const target = {x: 0, y: 0};
+      let centerX = 0;
+      let centerY = 0;
 
       const resetStar = (star, randomDepth = false) => {
         star.x = (Math.random() - .5) * width;
@@ -129,16 +127,14 @@
 
       const resize = () => {
         const ratio = Math.min(window.devicePixelRatio || 1, mobileMode.matches ? 1.5 : 2);
-        width = window.innerWidth;
-        height = window.innerHeight;
+        width = Math.max(1, canvas.clientWidth);
+        height = Math.max(1, canvas.clientHeight);
         depth = Math.max(width, height);
         canvas.width = Math.round(width * ratio);
         canvas.height = Math.round(height * ratio);
-        canvas.style.width = `${width}px`;
-        canvas.style.height = `${height}px`;
         context.setTransform(ratio, 0, 0, ratio, 0, 0);
-        origin.x = target.x = width / 2;
-        origin.y = target.y = height / 2;
+        centerX = width / 2;
+        centerY = height / 2;
         const count = mobileMode.matches ? 85 : Math.round(Math.min(320, Math.max(130, width / 5)));
         stars = Array.from({length: count}, () => {
           const star = {};
@@ -150,8 +146,8 @@
       const drawStill = () => {
         context.clearRect(0, 0, width, height);
         stars.forEach((star) => {
-          const x = star.x / star.z * depth + origin.x;
-          const y = star.y / star.z * depth + origin.y;
+          const x = star.x / star.z * depth + centerX;
+          const y = star.y / star.z * depth + centerY;
           const radius = Math.max(.45, (1 - star.z / depth) * 1.8);
           context.beginPath();
           context.arc(x, y, radius, 0, Math.PI * 2);
@@ -170,11 +166,9 @@
           frame = requestAnimationFrame(animate);
           return;
         }
+        const elapsed = lastPaint ? Math.min(time - lastPaint, 50) : 1000 / 60;
+        const speed = .7 * elapsed / (1000 / 60);
         lastPaint = time;
-        const active = time - lastInteraction < 850;
-        speed += ((active ? 8 : .7) - speed) * (active ? .075 : .035);
-        origin.x += (target.x - origin.x) * .045;
-        origin.y += (target.y - origin.y) * .045;
         context.fillStyle = "rgba(0,0,0,.34)";
         context.fillRect(0, 0, width, height);
         context.lineCap = "round";
@@ -183,10 +177,10 @@
           star.previousZ = star.z;
           star.z -= speed;
           if (star.z < 1) resetStar(star);
-          const x = star.x / star.z * depth + origin.x;
-          const y = star.y / star.z * depth + origin.y;
-          const previousX = star.x / star.previousZ * depth + origin.x;
-          const previousY = star.y / star.previousZ * depth + origin.y;
+          const x = star.x / star.z * depth + centerX;
+          const y = star.y / star.z * depth + centerY;
+          const previousX = star.x / star.previousZ * depth + centerX;
+          const previousY = star.y / star.previousZ * depth + centerY;
           if (x < -40 || x > width + 40 || y < -40 || y > height + 40) return resetStar(star);
           const proximity = 1 - star.z / depth;
           context.beginPath();
@@ -199,15 +193,13 @@
         frame = requestAnimationFrame(animate);
       };
 
-      const steer = (event) => {
-        target.x = event.clientX;
-        target.y = event.clientY;
-        lastInteraction = performance.now();
+      const fitViewport = () => {
+        resize();
+        drawStill();
       };
 
-      window.addEventListener("resize", resize, {passive: true});
-      window.addEventListener("pointermove", steer, {passive: true});
-      window.addEventListener("pointerdown", steer, {passive: true});
+      window.addEventListener("resize", fitViewport, {passive: true});
+      new ResizeObserver(fitViewport).observe(canvas);
       document.addEventListener("visibilitychange", () => {
         if (!document.hidden && !reducedMotion.matches && !frame) frame = requestAnimationFrame(animate);
       });
@@ -216,8 +208,8 @@
         frame = reducedMotion.matches ? 0 : requestAnimationFrame(animate);
         if (reducedMotion.matches) drawStill();
       });
-      resize();
-      reducedMotion.matches ? drawStill() : frame = requestAnimationFrame(animate);
+      fitViewport();
+      if (!reducedMotion.matches) frame = requestAnimationFrame(animate);
     })();
   </script>
   <script>
