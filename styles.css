@@ -139,3 +139,25 @@ body:not(.lcars-register) .primary,
 body:not(.lcars-register) .filter-button.active,
 body:not(.lcars-register) .filter-tab.selected,
 body:not(.lcars-register) .source-filter.selected{background:#023be6;color:#fff}
+
+.character-art {
+  background: radial-gradient(circle at 72% 25%, #397e64, #203c36 36%, #121d22 75%);
+}
+
+.character-art span {
+  color: #d6f5e2;
+  font-size: clamp(1.5rem, 3vw, 3rem);
+  font-weight: 900;
+  letter-spacing: .12em;
+}
+
+.project-grid a.project-card:link,
+.project-grid a.project-card:active {
+  color: #73dc99;
+}
+
+.project-grid a.project-card:visited {
+  color: #ffad63;
+}
+
+.project-grid a.project-card h2 { font-weight: 800; }
