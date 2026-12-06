@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Penny a Day: How the Animation Came to Be | MMAN 550 Week 11 | Angel Rittenburg</title>
+<meta name="description" content="MMAN 550 Week 11, Fund PBS: how the Penny a Day 3D animation was built with Claude, a gallery of every version, token use and estimated cost.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Same look as the animation: studio teal, copper, warm white */
+  :root{--bg:#0f2a2e;--bg2:#0b2023;--panel:#14363b;--line:#2b5157;--ink:#f3ede6;--muted:#b6cbc8;--cu:#d98a52;--cu2:#ffd2ad;--font:Barlow,system-ui,sans-serif;--cond:"Barlow Condensed",Barlow,sans-serif}
+  *{box-sizing:border-box;min-width:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--font);overflow-x:clip}
+  a{color:var(--cu2)}
+  .wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+  .top{background:var(--bg2);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;padding:14px 0;font-size:14px}
+  .top a{color:var(--ink);text-decoration:none;opacity:.85}.top a:hover{opacity:1;color:var(--cu2)}
+  .crumb{color:var(--muted);letter-spacing:.14em;text-transform:uppercase;font-size:12.5px}
+  header.hero{padding:clamp(28px,5vw,64px) 0 8px}
+  h1{font:800 clamp(34px,5.4vw,58px)/1.02 var(--cond);margin:0 0 14px;text-wrap:balance}
+  h1 span{color:var(--cu)}
+  .lede{max-width:70ch;color:var(--muted);font-size:18px;margin:0 0 10px}
+  .by{font:600 15px var(--font);color:var(--cu)}
+  .facts{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0;list-style:none}
+  .facts li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px;color:var(--muted)}
+  .facts b{display:block;font:800 26px/1.1 var(--cond);color:var(--cu2)}
+  section{padding:clamp(28px,4vw,48px) 0;border-top:1px solid var(--line)}
+  h2{font:800 clamp(28px,3.6vw,40px)/1.05 var(--cond);margin:0 0 8px}
+  section>p,.wrap>p{max-width:72ch}
+  .sub{color:var(--muted);margin:0 0 18px}
+  table{border-collapse:collapse;width:100%;font-size:15.5px}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:13.5px;letter-spacing:.04em}
+  td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  tr.tot td{font-weight:700;border-bottom:2px solid var(--cu)}
+  .scroll{overflow-x:auto}
+  .tag{display:inline-block;font:700 12px var(--font);letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:var(--cu);color:#1a0f08;white-space:nowrap}
+
+  /* Gallery of Generations */
+  .show{background:#000;border-radius:12px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45);position:relative}
+  .show video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+  .cap{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;padding:14px 4px 4px}
+  .cap .ver{font:800 26px/1 var(--cond)}
+  .cap .date{color:var(--muted);font-size:14px}
+  .cap p{flex-basis:100%;margin:4px 0 0;color:var(--muted);max-width:80ch}
+  .nav{display:flex;gap:8px;margin:12px 0 0;flex-wrap:wrap}
+  button{font:600 15px var(--font);min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+  button:hover{border-color:var(--cu)}
+  button:focus-visible,a:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
+  .thumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:16px}
+  .thumb{display:block;padding:0;text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:10px;overflow:hidden;min-height:0}
+  .thumb img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+  .thumb span{display:block;padding:7px 9px 8px;font:700 15px/1.2 var(--cond)}
+  .thumb small{display:block;font:500 12px/1.3 var(--font);color:var(--muted);margin-top:2px}
+  .thumb[aria-current=true]{border-color:var(--cu);box-shadow:0 0 0 2px var(--cu)}
+  .extra{margin-top:12px;font-size:14px;color:var(--muted)}
+
+  .bars{display:grid;gap:10px;max-width:820px}
+  .bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
+  .bar .lab{text-align:right;color:var(--ink)}
+  .bar .track{display:flex;align-items:center;gap:8px}
+  .bar i{display:block;height:20px;border-radius:3px;background:#5d7a77}
+  .bar.hi i{background:var(--cu)}
+  .bar b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+  ul.notes{padding-left:20px;max-width:75ch}ul.notes li{margin-bottom:6px}
+  footer{padding:30px 0 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+  @media(max-width:760px){.thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}.bar{grid-template-columns:1fr}.bar .lab{text-align:left}}
+  @media(max-width:600px){table{font-size:14px}th,td{padding:8px 6px}.thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <a href="../../index.html#weeklies">← Artifacts · Weeklies</a>
+  <span class="crumb">MMAN 550 · Week 11 · Fund PBS</span>
+</div></div>
+
+<main class="wrap">
+  <header class="hero">
+    <h1>A Penny a Day: <span>how the animation came to be</span></h1>
+    <p class="lede">A 46-second 3D motion graphic for David Cay Johnston's plan to fund public media with one penny per household per day. I directed it and Claude built it, from a single 1939 Lincoln cent to $476.9 million a year across the United States.</p>
+    <p class="by">Produced by Angel Rittenburg · The Knight Castle Production · Dec 1–5, 2026</p>
+    <ul class="facts">
+      <li><b>$476.9M</b>a year, every U.S. household</li>
+      <li><b>5 versions</b>7 rounds of direction</li>
+      <li><b>129</b>requests to Claude Opus 5.5</li>
+      <li><b>≈ $14.59</b>estimated API cost</li>
+    </ul>
+  </header>
+
+  <section id="summary">
+    <h2>Summary</h2>
+    <p>The accepted animation took 129 requests to Claude Opus 5.5 over five days (Dec 1–5, 2026) and would cost about <b>$14.59</b> at standard API rates. It comes in a captioned cut and a green-screen cut (#00B140) for compositing. An interactive 3D version runs in the browser: <a href="https://claude.ai/artifact/QH7UtiQSUVPk1gWwkMqm91" target="_blank" rel="noopener">play it here ↗</a>.</p>
+  </section>
+
+  <section id="numbers">
+    <h2>The idea and the numbers</h2>
+    <p>Johnston proposed that states replace lost federal funding for NPR and PBS with <b>one penny per household per day</b>. He discussed it on The Mark Thompson Show on Nov 17, 2026, and in a <a href="https://www.dcreport.org/2026/11/01/fox-news-ratings-decline-trump-influence/" target="_blank" rel="noopener">DCReport column on Nov 1, 2026</a>. The math changed three times before it was locked: Rochester at 4 people per household, then New York State, then per household rather than per person.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Beat</th><th class="n">Households</th><th class="n">Pennies a year</th><th class="n">Dollars a year</th></tr></thead>
+      <tbody>
+        <tr><td>One household</td><td class="n">1</td><td class="n">365</td><td class="n">$3.65</td></tr>
+        <tr><td>New York State</td><td class="n">7,722,646</td><td class="n">2,818,765,790</td><td class="n">$28,187,657.90</td></tr>
+        <tr><td>50 states</td><td class="n">128,903,005</td><td class="n">47,049,596,825</td><td class="n">$470,495,968.25</td></tr>
+        <tr class="tot"><td>50 states + D.C., Puerto Rico, other territories</td><td class="n">130,657,271</td><td class="n">47,689,903,915</td><td class="n">$476,899,039.15</td></tr>
+      </tbody>
+    </table></div>
+    <p class="sub" style="margin-top:12px">Households: Census QuickFacts, ACS 2020–2024. "Other territories" (Guam, U.S. Virgin Islands, American Samoa, Northern Mariana Islands) uses their 138,909 housing units from the 2020 Island Areas Censuses. New York's total is 281,877 $100 bills, about 101 ft stacked flat.</p>
+  </section>
+
+  <section id="built">
+    <h2>How it was built</h2>
+    <p>The piece went through five versions and seven rounds of my direction, ending with Version 5, which I accepted on Dec 5. Claude wrote the 3D scene in three.js, rendered every frame in a headless browser, encoded the MP4s with ffmpeg, and checked still frames before each render.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Date</th><th>Version</th><th>My direction</th><th>What changed</th></tr></thead>
+      <tbody>
+        <tr><td>Dec 5</td><td><span class="tag">Version 5 · Accepted</span></td><td>Labels clipped at 0:34; add Puerto Rico, D.C. and "Other"; re-render from 0:34 only</td><td>Labels drawn on top, hidden while stacks grow, all fade in at 0:41. PR, DC and Other stacks added. Total $476.9M. Only 0:34–0:46 re-rendered and spliced on</td></tr>
+        <tr><td>Dec 5</td><td>Version 4</td><td>Pencil sketch: tallest stacks at the back, labels in black, tighter final shot</td><td>States placed on the stars by size. Black-on-white labels. Closer final camera</td></tr>
+        <tr><td>Dec 4</td><td>Version 3</td><td>Turn the pennies into $100 bills; every state as a bar chart on the flag's stars</td><td>281,877 $100 bills for New York. US flag floor and 50 state stacks. 46 seconds. Total $470.5M</td></tr>
+        <tr><td>Dec 3</td><td>Version 2</td><td>Start on my 1939 penny photos; details turn to polygons; green screen; land on the wheat side, hop, flip to the face</td><td>Photo-textured hero coin, low-poly transition, new opening flip, green-screen cut (#00B140)</td></tr>
+        <tr><td>Dec 2</td><td>—</td><td>Make a page to share with my professor</td><td>Credit line, embedded video, math table</td></tr>
+        <tr><td>Dec 1–2</td><td>Version 1</td><td>Can Claude make an animated 3D penny graphic?</td><td>30-second New York piece: 1 penny, 365-day stack, 1,681 columns, $28.2M</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="gallery" aria-labelledby="gallery-title">
+    <h2 id="gallery-title">Gallery of Generations</h2>
+    <p class="sub">Every version as it was rendered. The accepted version is up first; pick a thumbnail to watch an earlier generation. Arrow keys step through them.</p>
+    <div class="show"><video id="player" controls playsinline preload="metadata"></video></div>
+    <div class="cap" aria-live="polite"><span class="ver" id="cver"></span><span class="date" id="cdate"></span><p id="cdesc"></p></div>
+    <div class="nav"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button></div>
+    <div class="thumbs" id="thumbs" role="list"></div>
+    <p class="extra">Also: the <a href="media/version-5-accepted-greenscreen.mp4">Version 5 green-screen cut</a> (no captions, #00B140) for keying.</p>
+  </section>
+
+  <section id="tokens">
+    <h2>Token use</h2>
+    <p>The work used <b>37.9 million tokens</b> over 129 requests. Most of them (36.8 million) were cheap re-reads of material Claude had already seen; weighted by price, that equals about 6.3 million regular input tokens. Only 97,309 were tokens Claude wrote.</p>
+    <h3 style="font:700 20px var(--cond);margin:18px 0 12px">Most of the usage went to re-reading Claude's instructions</h3>
+    <div class="bars" id="bars"></div>
+    <ul class="notes" style="margin-top:18px">
+      <li><b>Instructions dominate because the session was long.</b> Claude re-reads its built-in instructions and tool list on every step, so 129 steps multiply that fixed cost.</li>
+      <li><b>The making itself was about a fifth.</b> Writing the scene, rendering test frames, recording the videos and checking each frame took 20.5%.</li>
+      <li><b>Revisions drove the step count.</b> Each round of direction meant new code, test stills and renders. The Version 5 fix re-rendered only the last 12 seconds instead of all 46.</li>
+    </ul>
+  </section>
+
+  <section id="cost">
+    <h2>Estimated cost</h2>
+    <p>At standard Claude API rates for Opus 5.5, the work up to the accepted Version 5 comes to about <b>$14.59</b>, roughly 11¢ per request (<a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Anthropic pricing</a>).</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Token type</th><th class="n">Tokens</th><th class="n">Rate per million</th><th class="n">Cost</th></tr></thead>
+      <tbody>
+        <tr><td>Re-read from cache</td><td class="n">36,791,728</td><td class="n">$0.20</td><td class="n">$7.36</td></tr>
+        <tr><td>Written to cache</td><td class="n">1,056,919</td><td class="n">$5.00</td><td class="n">$5.28</td></tr>
+        <tr><td>Written by Claude</td><td class="n">97,309</td><td class="n">$20.00</td><td class="n">$1.95</td></tr>
+        <tr><td>New input</td><td class="n">272</td><td class="n">$4.00</td><td class="n">$0.00</td></tr>
+        <tr class="tot"><td>Total</td><td class="n">37,946,228</td><td class="n"></td><td class="n">$14.59</td></tr>
+      </tbody>
+    </table></div>
+    <p class="sub" style="margin-top:12px">I worked in the Claude app on a subscription, so my actual cost was part of my monthly plan. The figure above is what the same work would cost a developer paying for the API directly. Caching kept it low: without it, the input alone would cost about $151.</p>
+  </section>
+
+  <section id="sources">
+    <h2>Caveats and sources</h2>
+    <ul class="notes">
+      <li>Token totals are the app's measured usage for the conversation up to Version 5, plus a short usage question afterward. Making this write-up is not included.</li>
+      <li>The split by activity is an estimate, because usage is metered per request, not per tool.</li>
+      <li>Costs use Anthropic's published standard rates for Opus 5.5 as of December 2026.</li>
+    </ul>
+    <p>Sources: <a href="https://www.census.gov/quickfacts/geo/chart/US/HSD410223">Census QuickFacts, households 2020–2024</a> · <a href="https://edit.doi.gov/sites/doi.gov/files/2020-island-areas-censuses-fpcia-12.14.21.pdf">2020 Island Areas Censuses</a> · <a href="https://www.dcreport.org/2026/11/01/fox-news-ratings-decline-trump-influence/">DCReport, Nov 1, 2026</a> · <a href="https://podbay.fm/p/the-mark-thompson-show">The Mark Thompson Show, Nov 17, 2026</a> · <a href="https://platform.claude.com/docs/en/about-claude/pricing">Claude API pricing</a></p>
+  </section>
+</main>
+<footer><div class="wrap">Angel Rittenburg · The Knight Castle Production · MMAN 550, Week 11 · Built with Claude</div></footer>
+
+<script>
+{
+  const V=[
+    {id:'version-5',ver:'Version 5 · Accepted',date:'Dec 5, 2026 · 46 s',src:'media/version-5-accepted.mp4',poster:'media/version-5.jpg',thumb:'media/version-5-thumb.jpg',desc:'Labels appear together a beat before the end; Puerto Rico, D.C. and Other added. $476.9 million a year.'},
+    {id:'version-4',ver:'Version 4',date:'Dec 5, 2026 · 46 s',src:'media/version-4.mp4',poster:'media/version-4.jpg',thumb:'media/version-4-thumb.jpg',desc:'From my pencil sketch: tallest stacks at the back, smallest in front, black labels, tighter final shot.'},
+    {id:'version-3',ver:'Version 3',date:'Dec 4, 2026 · 46 s',src:'media/version-3.mp4',poster:'media/version-3.jpg',thumb:'media/version-3-thumb.jpg',desc:'Pennies become a stack of $100 bills, then every state rises on the 50 stars of the flag. $470.5 million.'},
+    {id:'version-2',ver:'Version 2',date:'Dec 3, 2026 · 30 s',src:'media/version-2.mp4',poster:'media/version-2.jpg',thumb:'media/version-2-thumb.jpg',desc:'My 1939 Lincoln cent lands wheat side up, hops and flips to the face; photo detail turns to low-poly.'},
+    {id:'version-1',ver:'Version 1',date:'Dec 2, 2026 · 30 s',src:'media/version-1.mp4',poster:'media/version-1.jpg',thumb:'media/version-1-thumb.jpg',desc:'The first draft: one penny, a 365-day stack, and 1,681 columns for every New York household. $28.2 million.'}
+  ];
+  const $=id=>document.getElementById(id), player=$('player'), thumbs=$('thumbs');
+  thumbs.innerHTML=V.map((v,i)=>'<button class="thumb" type="button" role="listitem" data-i="'+i+'" aria-label="Play '+v.ver+'"><img src="'+v.thumb+'" alt="" loading="lazy" width="480" height="270"><span>'+v.ver+'<small>'+v.date+'</small></span></button>').join('');
+  let cur=0;
+  function show(i,play){
+    cur=(i+V.length)%V.length;const v=V[cur];
+    player.src=v.src;player.poster=v.poster;player.setAttribute('aria-label',v.ver);
+    $('cver').textContent=v.ver;$('cdate').textContent=v.date;$('cdesc').textContent=v.desc;
+    thumbs.querySelectorAll('.thumb').forEach((b,k)=>b.setAttribute('aria-current',k===cur));
+    if(play){player.play().catch(()=>{});}
+  }
+  thumbs.addEventListener('click',e=>{const b=e.target.closest('.thumb');if(!b)return;show(+b.dataset.i,true);history.replaceState(null,'','#'+V[cur].id);});
+  $('prev').onclick=()=>show(cur-1,true);$('next').onclick=()=>show(cur+1,true);
+  document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowLeft')show(cur-1,true);if(e.key==='ArrowRight')show(cur+1,true);});
+  const fromHash=()=>{const k=V.findIndex(v=>v.id===location.hash.slice(1));return k<0?0:k;};
+  show(fromHash(),false);
+  window.addEventListener('hashchange',()=>show(fromHash(),false));
+
+  const B=[['Claude’s instructions, re-read each step',60.2],['Files, code and video rendering',20.5],['Web research',10.1],['The conversation itself',4.7],['Publishing the share page',3.3],['Everything else',0.9]];
+  $('bars').innerHTML=B.map(([l,p],i)=>'<div class="bar'+(i?'':' hi')+'"><span class="lab">'+l+'</span><span class="track"><i style="width:'+(p/60.2*75)+'%"></i><b>'+p+'% · $'+(p/100*14.59).toFixed(2)+'</b></span></div>').join('');
+}
+</script>
+</body>
+</html>
