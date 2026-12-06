@@ -3,436 +3,64 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Catalogue of Angel Rittenburg's artifacts: weekly lab and project updates, and interactive project pages.">
-  <title>Artifacts | Angel's Project List</title>
-  <link rel="stylesheet" href="../styles.css">
-  <style>
-    .cat-shell { width: min(1200px, calc(100% - 44px)); margin: 0 auto; padding-bottom: 110px; }
-    .cat-nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
-    .cat-nav a { padding: 9px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); text-decoration: none; font-weight: 700; font-size: .85rem; letter-spacing: .06em; }
-    .cat-nav a:hover { border-color: var(--blue); }
-    .cat-nav span { color: var(--muted); font-weight: 600; margin-left: 6px; }
-
-    .shelf { margin-top: 64px; }
-    .shelf-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
-    .shelf-head h2 { margin: 0; font-size: clamp(1.8rem, 3.6vw, 2.8rem); letter-spacing: -.03em; }
-    .shelf-head p { margin: 0; color: var(--muted); max-width: 640px; }
-    .shelf-count { color: var(--orange); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; font-size: .78rem; }
-
-    .empty { padding: 28px; border: 1px dashed var(--line); border-radius: var(--radius); background: var(--panel); }
-    .empty h3 { margin: 0 0 6px; font-size: 1.1rem; }
-    .empty p { margin: 0; color: var(--muted); }
-    .empty ul { margin: 14px 0 0; padding-left: 18px; color: var(--muted); }
-
-    .items { display: grid; gap: 22px; }
-    .item { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 24px; padding: 18px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
-    .item img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; background: #000; }
-    .item h3 { margin: 2px 0 4px; font-size: 1.35rem; letter-spacing: -.01em; }
-    .meta { margin: 0 0 12px; color: var(--muted); font-size: .9rem; }
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
-    .tags li { padding: 4px 10px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line); font-size: .76rem; font-weight: 700; letter-spacing: .04em; }
-    .tags li.type { color: var(--paper); background: var(--blue); border-color: var(--blue); }
-    .inside { margin: 0 0 14px; padding-left: 18px; color: var(--ink); font-size: .95rem; }
-    .inside li { margin-bottom: 4px; }
-    .links { display: flex; flex-wrap: wrap; gap: 10px; }
-    .links a { padding: 8px 14px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line); text-decoration: none; font-weight: 700; font-size: .85rem; }
-    .links a:hover { border-color: var(--blue); }
-    .status { font-size: .78rem; color: var(--orange); font-weight: 700; letter-spacing: .06em; }
-
-    .weeklies { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
-    .weekly { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 24px; padding: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
-    .weekly h3 { margin: 2px 0 4px; font-size: 1.35rem; }
-    .w-date { display: flex; flex-direction: column; align-items: center; justify-content: center; align-self: start; padding: 14px 8px; border-radius: 16px; background: var(--panel-2); border: 1px solid var(--line); text-align: center; line-height: 1.1; }
-    .w-mon { color: var(--orange); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: .8rem; }
-    .w-day { font-size: 2.4rem; font-weight: 800; letter-spacing: -.03em; }
-    .w-yr { color: var(--muted); font-size: .85rem; font-weight: 700; }
-    @media (max-width: 760px) {
-      .weekly { grid-template-columns: minmax(0, 1fr); }
-      .w-date { flex-direction: row; gap: 8px; justify-self: start; padding: 8px 14px; }
-      .w-day { font-size: 1.4rem; }
-      .item { grid-template-columns: minmax(0, 1fr); }
-    }
-    /* 2026-09-30: MMAN 550 Week 4–5 Artifact visual system */
-    :root {
-      --bg: #d9d9d9;
-      --paper: #f2f2f2;
-      --panel: #f2f2f2;
-      --panel-2: #ffffff;
-      --ink: #141414;
-      --muted: #606060;
-      --line: #2a2a2a;
-      --blue: #000000;
-      --orange: #000000;
-      --radius: 12px;
-      --shadow: 3px 3px 4px rgba(0,0,0,.10);
-    }
-
-    body {
-      color: var(--ink);
-      background:
-        radial-gradient(circle at 20% 10%, rgba(255,255,255,.75), transparent 28%),
-        linear-gradient(180deg, #cfcfcf 0%, #e2e2e2 100%);
-    }
-
-    .site-header {
-      background: #111;
-      color: #f2f2f2;
-      border-bottom: 2px solid #111;
-    }
-    .site-header a,
-    .site-header .header-note { color: #f2f2f2; }
-
-    .hero {
-      margin-top: 32px;
-      padding: clamp(24px, 4vw, 52px);
-      background: var(--paper);
-      border: 2px solid var(--line);
-      border-radius: 12px;
-      box-shadow: 3px 3px 4px rgba(0,0,0,.14);
-    }
-    .hero .eyebrow {
-      display: inline-block;
-      margin-bottom: 10px;
-      padding: 7px 12px;
-      background: #000;
-      color: #f2f2f2;
-      border-radius: 12px;
-      font-weight: 700;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-    }
-    .hero .eyebrow a { color: #f2f2f2; }
-    .hero .intro { color: #444; }
-
-    .cat-nav a {
-      padding: 8px 14px;
-      border: 2px solid #000;
-      border-radius: 12px;
-      background: #000;
-      color: #f2f2f2;
-      box-shadow: none;
-    }
-    .cat-nav a:hover {
-      background: #f2f2f2;
-      color: #111;
-      border-color: #111;
-    }
-    .cat-nav a span { color: inherit; }
-
-    .shelf-head {
-      border-bottom: 2px solid var(--line);
-    }
-    .shelf-count {
-      display: inline-block;
-      padding: 6px 10px;
-      background: #000;
-      color: #f2f2f2;
-      border-radius: 12px;
-    }
-
-    .empty,
-    .item,
-    .weekly {
-      background: var(--paper);
-      border: 2px solid var(--line);
-      border-radius: 12px;
-      box-shadow: 3px 3px 4px rgba(0,0,0,.10);
-    }
-
-    .item img {
-      border: 2px solid #111;
-      border-radius: 12px;
-      box-shadow: 3px 3px 4px rgba(0,0,0,.12);
-    }
-
-    .tags li {
-      background: #e8e8e8;
-      border: 2px solid var(--line);
-      border-radius: 12px;
-    }
-    .tags li.type {
-      color: #f2f2f2;
-      background: #000;
-      border-color: #000;
-    }
-
-    .links a {
-      padding: 8px 14px;
-      border: 2px solid #000;
-      border-radius: 12px;
-      background: #000;
-      color: #f2f2f2;
-    }
-    .links a:hover {
-      background: #f2f2f2;
-      color: #111;
-      border-color: #111;
-    }
-
-    .status {
-      display: inline-block;
-      margin-top: 10px;
-      padding: 5px 9px;
-      background: #e8e8e8;
-      color: #111;
-      border: 2px solid var(--line);
-      border-radius: 12px;
-    }
-
-    .w-date {
-      background: #fff;
-      border: 2px solid var(--line);
-      border-radius: 12px;
-      box-shadow: 3px 3px 4px rgba(0,0,0,.08);
-    }
-    .w-mon { color: #111; }
-    .followup { margin-top: 18px; padding-top: 16px; border-top: 2px dashed var(--line); }
-    .followup h4 { margin: 2px 0 10px; font-size: 1.15rem; }
-    .fu-label { margin: 0; font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-
-    footer {
-      background: #111;
-      color: #eee;
-      border-top: 2px solid #111;
-    }
-
-    @media (max-width: 760px) {
-      .cat-shell { width: min(100% - 20px, 1200px); }
-      .hero { margin-top: 18px; }
-    }
-
-  </style>
+  <meta name="description" content="Angel's project gallery and multimedia archive.">
+  <title>Angel's Project List</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="../index.html">1 of many</a>
-    <span class="header-note">Artifacts</span>
+    <a class="brand" href="index.html">1 of many</a>
+    <span class="header-note">Project archive</span>
   </header>
 
-  <main class="cat-shell">
+  <main class="home-shell">
     <section class="hero" aria-labelledby="page-title">
-      <p class="eyebrow"><a href="../index.html" style="text-decoration:none">← Project list</a> · 04</p>
-      <h1 id="page-title">Artifacts</h1>
-      <p class="intro">A catalogue of the interactive pages built from my class decks and project files, plus weekly lab and project updates.</p>
-      <nav class="cat-nav" aria-label="Sections">
-        <a href="#weeklies">Weeklies<span>3</span></a>
-        <a href="#projects">Projects<span>9</span></a>
-      </nav>
+      <p class="eyebrow">Selected work</p>
+      <h1 id="page-title">Angel’s Project List</h1>
+      <p class="intro">An evolving collection of stories, music, research, and family projects.</p>
     </section>
 
-    <section class="shelf" id="weeklies" aria-labelledby="weeklies-title">
-      <div class="shelf-head">
-        <h2 id="weeklies-title">Weeklies</h2>
-        <p>Lab work, weekly updates and project updates: short check-ins that show work in progress, newest first.</p>
-        <span class="shelf-count">3 entries · newest first</span>
-      </div>
-      <ol class="weeklies">
-        <li class="weekly">
-          <time class="w-date" datetime="2026-10"><span class="w-mon">Week</span><span class="w-day">6</span><span class="w-yr">2026</span></time>
-          <div>
-            <h3>MMAN 550 Week 6 — Fund PBS</h3>
-            <p class="meta">MMAN 550 · Weekly Update · Video on YouTube</p>
-            <ul class="tags"><li class="type">Weekly Update</li><li>Video</li><li>CapCut</li><li>After Effects</li><li>Shadow producer</li></ul>
-            <ul class="inside">
-              <li>I watch David Cay Johnston pretty much every chance I get when he’s on a show. He’s a Pulitzer Prize–winning investigative reporter with great information, and this piece is about how PBS could be funded for a penny a day.</li>
-              <li>While I listened to his talk, the graphics you see unfolded in my mind. I did the rough cut in CapCut: about half the graphics and the closed captions come from CapCut.</li>
-              <li>The penny animation and the logos I did in After Effects. It was much easier to edit there, since I already know it and didn’t have to learn CapCut.</li>
-              <li>I’m collecting a series of these videos. I added my own credits to this one because I’m pitching myself as a shadow producer. I’m not looking to make this my own show; I’m showing what’s possible.</li>
-            </ul>
-            <div class="links"><a href="https://youtu.be/5Hj8D0U9Xlo" target="_blank" rel="noopener">Watch on YouTube ↗</a></div>
-            <p class="status">Draft: opening and closing credits may change</p>
-            <div class="followup">
-              <p class="fu-label">Week 11 update · Dec 1–5, 2026</p>
-              <h4>A Penny a Day: the 3D animation, built with Claude</h4>
-              <ul class="tags"><li class="type">Week 11</li><li>3D animation</li><li>Claude</li><li>three.js</li><li>Green screen</li><li>Data viz</li></ul>
-              <ul class="inside">
-                <li>A 46-second 3D animation of the penny-a-day plan: one 1939 Lincoln cent grows into $476.9 million a year for public media across the United States.</li>
-                <li>Gallery of Generations: all five versions, from the first New York draft to the accepted cut with every state stacked in $100 bills on the flag's stars.</li>
-                <li>How it was built, round by round, plus an analysis of token use and the estimated API cost (about $14.59).</li>
-              </ul>
-              <div class="links"><a href="weeklies/2026-12-05-fund-pbs/index.html">Open the Week 11 update →</a><a href="weeklies/2026-12-05-fund-pbs/index.html#gallery">Gallery of Generations</a><a href="https://claude.ai/artifact/QH7UtiQSUVPk1gWwkMqm91" target="_blank" rel="noopener">Interactive 3D ↗</a></div>
-            </div>
-          </div>
-        </li>
-        <li class="weekly">
-          <time class="w-date" datetime="2026-09-30"><span class="w-mon">Sep</span><span class="w-day">30</span><span class="w-yr">2026</span></time>
-          <div>
-            <h3>MMAN 505 Weekly Lab</h3>
-            <p class="meta">Fall 2026, Week 4-5 · Research → Reconstruction → Aged-film treatment</p>
-            <ul class="tags"><li class="type">Weekly Lab</li><li>Nihilist Club, Local 86</li><li>After Effects</li><li>Grungy Film</li><li>6 FPS / 10 FPS</li></ul>
-            <ul class="inside">
-              <li><b>Week 4:</b> research, evidence, reconstruction decisions and disclosure.</li>
-              <li><b>Week 5:</b> After Effects adjustment layers, two grunge-image treatments, Posterize Time and reduced-frame-rate testing.</li>
-              <li>Includes the Manuel does Motion tutorial reference and notes on reconstructing the edit after the backup-drive failure.</li>
-            </ul>
-            <div class="links"><a href="https://rittenburg-1885-reconstruction.angelrittenburg.chatgpt.site">Open the presentation →</a></div>
-          </div>
-        </li>
-        <li class="weekly">
-          <time class="w-date" datetime="2024-11-24"><span class="w-mon">Nov</span><span class="w-day">24</span><span class="w-yr">2024</span></time>
-          <div>
-            <h3>"Yesterday's Son" update</h3>
-            <p class="meta">MMAN 20A · From Wednesday's Animation Club/lab · Sunday, November 24, 2024</p>
-            <ul class="tags"><li class="type">Lab</li><li>Yesterday's Son</li><li>AI video</li><li>After Effects</li></ul>
-            <ul class="inside">
-              <li><b>This week's lesson:</b> AI can take more time to use than good ol' After Effects.</li>
-              <li>Tried Hailuo AI image-to-video for a cartoon shot, "ship approaches slo-mo rotating planet," using two images for two angles.</li>
-              <li>The easy way: old-school cel animation. Screenshots from the Animated Series, ship PNGs in Photoshop, space and planet PNGs plus a gradient-strip planet surface in Illustrator, then every piece stacked and animated as rectangles in After Effects.</li>
-              <li>Bonus: a surprise "recreate" prompt turned an existing image of a bearded Vulcan into a short clip.</li>
-              <li>Seven playable clips: four AI tries, two After Effects renders, and the Vulcan.</li>
-            </ul>
-            <div class="links"><a href="weeklies/2024-11-24/index.html">Open the update →</a><a href="weeklies/2024-11-24/media/Yesterdays-Son-Update-2024-11-24-Rittenburg.pdf">PDF</a></div>
-          </div>
-        </li>
-      </ol>
-    </section>
+    <section class="project-grid" aria-label="Projects">
+      <a class="project-card active-project" href="fred-meets-peaches/index.html">
+        <div class="project-art"><img src="fred-meets-peaches/fred-img/main-bground.png" alt="Fred walking Peaches beside a brick path"></div>
+        <div class="project-copy">
+          <span class="project-number">01</span>
+          <div><h2>Fred Meets Peaches</h2><p>Series presentation, three-season story, slideshow, and bonus material</p></div>
+        </div>
+      </a>
 
-    <section class="shelf" id="projects" aria-labelledby="projects-title">
-      <div class="shelf-head">
-        <h2 id="projects-title">Projects</h2>
-        <p>Student artwork, project pages, and complete PDF archives of original Google Slides presentations. The portfolio comes first, followed by individual projects and collections.</p>
-        <span class="shelf-count">9 entries · selected work</span>
-      </div>
+      <a class="project-card active-project" href="yesterdays-son/index.html">
+        <div class="project-art music-art"><img src="project-files/assets/chatgpt/10.jpg" alt="Four starships surrounding a luminous blue star"></div>
+        <div class="project-copy">
+          <span class="project-number">02</span>
+          <div><h2>Yesterday’s Son</h2><p>The opera, music videos, scripts, and production vault</p></div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </div>
+      </a>
 
-      <div class="items">
-        <article class="item">
-          <img src="img/portfolio.jpg" alt="The BCC student portfolio page with Ollie the Owl" loading="lazy">
-          <div>
-            <h3>BCC Student Portfolio</h3>
-            <p class="meta">Berkeley City College · Multimedia Arts · 2021–2022</p>
-            <ul class="tags"><li class="type">Start here</li><li>Portfolio</li><li>11 galleries</li><li>BCC brand</li></ul>
-            <ul class="inside">
-              <li>Every class as a numbered gallery with framed, matted thumbnails</li>
-              <li>3D modeling, Photoshop, motion graphics, video, typography, game design and web design</li>
-              <li>Independent Cinema 4D studies and clubs</li>
-            </ul>
-            <div class="links"><a href="https://angelofthe510.github.io/bcc/bcc/bcc.html">Open the portfolio ↗</a></div>
-          </div>
-        </article>
-        <article class="item">
-          <img src="img/room.jpg" alt="Cinema 4D render of an opulent drawing room" loading="lazy">
-          <div>
-            <h3>My Very Expensive Room</h3>
-            <p class="meta">MMDI 15A Intro to 3D Modeling · Michel Bohbot · Spring 2021</p>
-            <ul class="tags"><li class="type">3D modeling</li><li>Cinema 4D</li><li>PDF</li></ul>
-            <ul class="inside">
-              <li>Five renders of a luxury interior modeled on Doughty House, London</li>
-              <li>Factoids for each view, a reference-to-render comparison, and free sources</li>
-            </ul>
-            <div class="links"><a href="https://angelofthe510.github.io/bcc/bcc/room.html">Open the page ↗</a></div>
-          </div>
-        </article>
-        <article class="item">
-          <img src="img/train.jpg" alt="Cinema 4D render of a black and gold steam locomotive in the desert" loading="lazy">
-          <div>
-            <h3>My Train</h3>
-            <p class="meta">MMDI 15A Intro to 3D Modeling · Michel Bohbot · Spring 2021</p>
-            <ul class="tags"><li class="type">3D modeling</li><li>Cinema 4D</li><li>PDF</li></ul>
-            <ul class="inside">
-              <li>A locomotive and two supporting cars on a desert line by the Maxon City Train Depot</li>
-              <li>Nine renders and the reference images from TurboSquid</li>
-            </ul>
-            <div class="links"><a href="https://angelofthe510.github.io/bcc/bcc/train.html">Open the page ↗</a></div>
-          </div>
-        </article>
-        <article class="item">
-          <img src="img/lara.jpg" alt="Lara Croft: A Magical Journey title slide with a paper airplane in the clouds" loading="lazy">
-          <div>
-            <h3>Lara Croft: A Magical Journey</h3>
-            <p class="meta">MMAN 40A Intro to Game Design · Professor Phil Campbell · Summer 2021</p>
-            <ul class="tags"><li class="type">Game design</li><li>Pitch deck</li><li>PDF</li></ul>
-            <ul class="inside">
-              <li>An expansion module in five stages, from a magical red piano to a "White Rabbit" reveal</li>
-              <li>Eight slides, the full game story, and notes on how the song shaped the levels</li>
-            </ul>
-            <div class="links"><a href="https://angelofthe510.github.io/bcc/bcc/lara.html">Open the page ↗</a></div>
-            <p class="status">Upload pending</p>
-          </div>
-        </article>
-        <article class="item">
-          <img src="img/spaceship.jpg" alt="Cinema 4D interface showing a particle explosion setup" loading="lazy">
-          <div>
-            <h3>My Spaceship</h3>
-            <p class="meta">MMDI 515A Intro to 3D Modeling (free non-credit class) · Michel Bohbot · Fall 2022</p>
-            <ul class="tags"><li class="type">3D modeling</li><li>Primitives only</li><li>Animation</li><li>PDF</li></ul>
-            <ul class="inside">
-              <li>A starship built only from primitive shapes, with a particle explosion</li>
-              <li>The Cinema 4D interface, three renders, the construction plans, and the YouTube animation</li>
-            </ul>
-            <div class="links"><a href="https://angelofthe510.github.io/bcc/bcc/spaceship.html">Open the page ↗</a></div>
-          </div>
-        </article>
-        <article class="item">
-          <img src="img/turntable.jpg" alt="Cinema 4D vintage turntable surrounded by album covers" loading="lazy">
-          <div>
-            <h3>My Vintage Turntable: "White Rabbit" Revisited</h3>
-            <p class="meta">Fall 2022 final · MMDI 4 Photoshop, MMVI 20A Video Editing, MMWW 1A Web Design · seeded in MMAN 40A</p>
-            <ul class="tags"><li class="type">Multi-class final</li><li>Video</li><li>Social media</li><li>3 PDFs</li></ul>
-            <ul class="inside">
-              <li>Animated turntable hero and the final video mash-up</li>
-              <li>Behind the scenes in Cinema 4D, Photoshop, Illustrator, Premiere Pro and After Effects</li>
-              <li>The Grace Slick inspiration story, the Lara Croft origin, and Dave Archer the mentor</li>
-            </ul>
-            <div class="links"><a href="https://angelofthe510.github.io/bcc/bcc/whiterabbit.html">Open the page ↗</a></div>
-            <p class="status">Upload pending</p>
-          </div>
-        </article>
-        <article class="item">
-          <div role="img" aria-label="Animation Lab Review Spring 2024 cover card" style="aspect-ratio:16/9;border:2px solid #111;border-radius:12px;background:#111;color:#f2f2f2;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:16px;box-sizing:border-box">
-            <span style="font-size:clamp(1rem,2.8vw,1.55rem);font-weight:800;line-height:1.1">ANIMATION LAB</span>
-            <span style="font-size:.85rem;margin-top:10px;letter-spacing:.12em">SPRING 2024</span>
-          </div>
-          <div>
-            <h3>Animation Lab Review — Spring 2024</h3>
-            <p class="meta">Berkeley City College · Animation Lab · Angel Rittenburg</p>
-            <ul class="tags"><li class="type">Semester review</li><li>Animation</li><li>Cinema 4D</li><li>After Effects</li><li>PDF archive</li></ul>
-            <ul class="inside">
-              <li>28-page collection of class projects and process work</li>
-              <li>Compositing, title sequences, experimental videos, and public service announcements</li>
-              <li>Original YouTube hyperlinks retained within the archived PDF</li>
-            </ul>
-            <div class="links"><a href="../student-work/animation-lab-spring-2024/presentation.pdf">View complete PDF ↗</a><a href="https://docs.google.com/presentation/d/1PpMsN8z5FJE6jR2g72-Xa-7xJP2w_6-kvGflgKIYhgY/edit">Google Slides gateway ↗</a></div>
-          </div>
-        </article>
-        <article class="item">
-          <div role="img" aria-label="Temple option 2 FCCO project archive cover" style="aspect-ratio:16/9;border:2px solid #111;border-radius:12px;background:#e9e7e1;color:#111;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:16px;box-sizing:border-box">
-            <span style="font-size:clamp(1rem,2.8vw,1.55rem);font-weight:800;line-height:1.1">TEMPLE</span>
-            <span style="font-size:.85rem;margin-top:10px;letter-spacing:.12em">OPTION 2 · FCCO</span>
-          </div>
-          <div>
-            <h3>Temple option 2 FCCO</h3>
-            <p class="meta">Visual research and presentation · Angel Rittenburg</p>
-            <ul class="tags"><li class="type">Visual project</li><li>Presentation</li><li>Historical source</li><li>PDF archive</li></ul>
-            <ul class="inside">
-              <li>Complete eight-page visual presentation archived from Google Slides</li>
-              <li>Includes an Oakland Tribune reference dated November 15, 1930</li>
-              <li>Original presentation retained as a single-slide link to the PDF</li>
-            </ul>
-            <div class="links"><a href="../student-work/temple-option-2-fcco/presentation.pdf">View complete PDF ↗</a><a href="https://docs.google.com/presentation/d/13fE-jFB31Enlh1hRNu6s0Nkm5gIMhFfTe2AriNs4Ii0/edit">Google Slides gateway ↗</a></div>
-          </div>
-        </article>
-        <article class="item">
-          <div role="img" aria-label="A Robot that Sucks concept presentation" style="aspect-ratio:16/9;border:2px solid #111;border-radius:12px;background:#e9e7e1;color:#111;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:16px;box-sizing:border-box">
-            <span style="font-size:clamp(1rem,2.8vw,1.55rem);font-weight:800;line-height:1.1">A ROBOT THAT SUCKS</span>
-            <span style="font-size:.85rem;margin-top:10px;letter-spacing:.12em">ROBOTIC ASSIST TASKS · RATs</span>
-          </div>
-          <div>
-            <h3>A Robot that Sucks</h3>
-            <p class="meta">Berkeley City College · Collaborative class assignment · 2021</p>
-            <ul class="tags"><li class="type">Class project</li><li>Concept design</li><li>Robotics</li><li>16-slide PDF</li></ul>
-            <ul class="inside">
-              <li>A concept for robotic assist tasks, mobility support, and remotely operated drones</li>
-              <li>Exoskeleton rig, human control station, drone tasks, and humorous failure scenarios</li>
-              <li>Complete classroom presentation preserved, including its original credits</li>
-            </ul>
-            <div class="links"><a href="../student-work/a-robot-that-sucks/presentation.pdf">View complete PDF ↗</a><a href="https://docs.google.com/presentation/d/1QYukfiEEgMcGLG8IjhCxRyCMjHFWx2TvNVeMDJB11lg/edit">Original Google Slides ↗</a></div>
-            <p class="status">Google Slides preserved unchanged for class use</p>
-          </div>
-        </article>
-      </div>
+      <a class="project-card active-project" href="a-lonely-opera/index.html">
+        <div class="project-art opera-art"><span>OPERA</span></div>
+        <div class="project-copy"><span class="project-number">03</span><div><h2>A Lonely Opera</h2><p>The 7:33 cinematic centerpiece of Yesterday’s Son</p></div><span class="arrow" aria-hidden="true">→</span></div>
+      </a>
+
+      <a class="project-card active-project" href="artifacts/index.html">
+        <div class="project-art degree-art"><span>∆</span></div>
+        <div class="project-copy"><span class="project-number">04</span><div><h2>Artifacts</h2><p>Catalogue of weeklies and interactive project pages</p></div><span class="arrow" aria-hidden="true">→</span></div>
+      </a>
+      <article class="project-card coming-soon"><div class="project-art family-art"><span>∞</span></div><div class="project-copy"><span class="project-number">05</span><div><h2>Family Projects</h2><p>Coming later</p></div></div></article>
+      <article class="project-card coming-soon"><div class="project-art speech-art"><span>“ ”</span></div><div class="project-copy"><span class="project-number">06</span><div><h2>Free Speech</h2><p>Coming later</p></div></div></article>
+
+      <a class="project-card active-project" href="https://angelofthe510.github.io/castingAsset/">
+        <div class="project-art character-art" aria-hidden="true"><span>CASTING</span></div>
+        <div class="project-copy">
+          <span class="project-number">07</span>
+          <div><h2>Character Assets</h2><p>Character artwork and reference assets</p></div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </div>
+      </a>
     </section>
   </main>
 
-  <footer><span>Angel’s Project Archive</span><span>Artifacts grow as the work does.</span></footer>
+  <footer><span>Angel’s Project Archive</span><span>Built to grow one project at a time.</span></footer>
 </body>
 </html>
